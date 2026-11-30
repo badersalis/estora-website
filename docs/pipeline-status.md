@@ -4,7 +4,7 @@ Maintained by `project-autopilot`. Resume any time with "resume autopilot".
 
 ## Links
 - Figma file: https://www.figma.com/design/s6ZgxHv51THpcPhClA8msr (6 captured frames, D-016) · Design board: docs/design/board/index.html
-- Repository: https://github.com/badersalis/estora-website (to be created in phase 5, public)
+- Repository: https://github.com/badersalis/estora-website (public, created 2026-11-30)
 - Live site (GitHub Pages): https://badersalis.github.io/estora-website/ (after phase 8)
 - Supabase project: none (D-002)
 - Deliverables: docs/deliverables/README.md
@@ -28,8 +28,8 @@ Maintained by `project-autopilot`. Resume any time with "resume autopilot".
 | 2 | Design direction | done | docs/design/visual-direction.md; inspiration board triaged (§2–5); motion-spec + arch-reveal prototype; 56 photos + asset-register.csv (4 sets upgraded, D-017); logo SVGs in docs/brand/ | 2026-11-30 |
 | 3 | UX + Figma (then **CHECKPOINT: design review**) | done; **approved 2026-11-30 (D-018)** | docs/design/figma.md (Figma URL, 6 frames, token map, design QA ✅ incl. axe at 1440/390); board docs/design/board/ (7 pages, desktop + mobile, all states) | 2026-11-30 |
 | 4 | Architecture (light: static site) | done | docs/architecture/system-overview.md; docs/security/threat-model.md (T1–T8); D-019 | 2026-11-30 |
-| 5 | Repo (no backend, D-002) | blocked: GitHub login (invalid `GH_TOKEN`, 401). Stopped here per Launch Brief §10 | | 2026-11-30 |
-| 6 | Build | pending | | |
+| 5 | Repo (no backend, D-002) | done (CI runs blocked by GitHub billing lock, D-021) | repo created + pushed (e165ca5), topics + homepage set, ci.yml + deploy-pages.yml (gated by PAGES_ENABLED), photo pipeline; local lint/typecheck/test/build ✅ | 2026-11-30 |
+| 6 | Build | done locally (CI can't run: billing lock, D-021) | feat/site-v1: 14 HTML routes + sitemap/robots/icons/OG images; lint ✅, typecheck ✅, Vitest 18/18 ✅, build ✅; Playwright 80/80 ✅ (desktop + mobile, incl. axe on 6 pages) at `/` and under the Pages base path `/estora-website/`; D-022–D-024 | 2026-11-30 |
 | 7 | QA + security | pending | | |
 | 8 | Deploy | pending | | |
 | 9 | Deliverables | pending | | |
@@ -38,5 +38,7 @@ Maintained by `project-autopilot`. Resume any time with "resume autopilot".
 
 ## Blockers & decisions needed
 - (resolved: design checkpoint approved, D-018)
-- **GitHub login (blocks phase 5 onward):** remove the `GH_TOKEN` user environment variable, restart the terminal, run `gh auth login --scopes repo,workflow`, then say "resume autopilot".
+- (resolved: GitHub login, keyring as badersalis. Still remove the stale `GH_TOKEN` user env var)
+- **GitHub account locked for billing (blocks CI, PR merges and the Pages deploy):** clear it at github.com/settings/billing, then say "resume autopilot" (D-021).
+- **`.env.example`**: untracked; review and commit it yourself (D-020).
 - (resolved: design board, D-012)

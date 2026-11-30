@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "photos": "node scripts/build-photos.mjs",
-    "build": "node scripts/build-photos.mjs && next build",
-    "start": "npx serve out",
+    "build": "node scripts/build-photos.mjs && next build && node scripts/flatten-segments.mjs",
+    "start": "node scripts/serve.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

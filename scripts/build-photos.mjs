@@ -94,3 +94,19 @@ export const photos = ${JSON.stringify(grouped, null, 2)} satisfies Record<strin
 await mkdir(path.dirname(MANIFEST), { recursive: true });
 await writeFile(MANIFEST, ts);
 console.log(`build-photos: ${results.length} photos, ${Object.keys(grouped).length} groups → public/photos/`);
+
+// Open Graph images: 1200×630 JPEG (the format every social crawler accepts), one for the site and one per property cover.
+const OG_OUT = path.join(ROOT, "public/og");
+await mkdir(OG_OUT, { recursive: true });
+const ogSources = { site: "hero/01-dusk-villa-pools.jpg" };
+for (const [group, list] of Object.entries(grouped)) {
+  if (["hero", "about", "cta", "markets"].includes(group)) continue;
+  ogSources[group] = `${group}/${list[0].id}.jpg`;
+}
+for (const [name, file] of Object.entries(ogSources)) {
+  const src = path.join(SRC, file);
+  const out = path.join(OG_OUT, `${name}.jpg`);
+  if ((await mtime(out)) > (await mtime(src))) continue;
+  await sharp(src).rotate().resize({ width: 1200, height: 630, fit: "cover" }).jpeg({ quality: 78, mozjpeg: true }).toFile(out);
+}
+console.log(`build-photos: ${Object.keys(ogSources).length} Open Graph images → public/og/`);
