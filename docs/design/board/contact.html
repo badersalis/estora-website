@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Estora</title>
+<meta name="description" content="Speak with an Estora advisor about buying, selling or investing in a luxury home. (Fictional portfolio concept.)">
+<link rel="icon" href="/docs/brand/estora-app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script><!-- board only: Figma capture (D-012); never ship -->
+</head>
+<body data-page="contact">
+<main id="main">
+  <section class="container" style="padding-top:96px;padding-bottom:var(--section)">
+    <div class="split" style="align-items:start;grid-template-columns:5fr 7fr">
+      <div class="stack">
+        <span class="overline accent">Contact</span>
+        <h1 class="display-l">Speak with an <em>advisor</em></h1>
+        <p class="body-l secondary">Whether you are buying, selling or simply exploring, an advisor in the right market will reply personally, usually within one working day.</p>
+        <hr class="rule" style="margin:48px 0">
+        <div class="offices">
+          <div class="office"><h2 class="h3">London</h2><p>Mayfair, London W1</p><p>+44 20 7946 0321</p></div>
+          <div class="office"><h2 class="h3">New York</h2><p>Upper East Side, New York</p><p>+1 212 555 0148</p></div>
+          <div class="office"><h2 class="h3">Marbella</h2><p>Golden Mile, Marbella</p><p>hello@estora.example</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="small" id="context" hidden style="margin:0 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--color-border-default)">Enquiring about <strong id="context-name"></strong></p>
+        <form class="form" id="enquiry-form" novalidate aria-labelledby="form-title">
+          <h2 class="h2" id="form-title" style="margin-bottom:8px">Your enquiry</h2>
+          <div class="error-summary" role="alert"></div>
+          <div class="two">
+            <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="error" id="name-err"><svg class="icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><span></span></p></div>
+            <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="error" id="email-err"><svg class="icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><span></span></p></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="interest">I'm interested in</label><select class="input" id="interest" name="interest" required aria-describedby="interest-err"><option value="">Please choose</option><option value="buying">Buying a home</option><option value="selling">Selling a home</option><option value="investment">Investment advice</option><option value="other">Something else</option></select><p class="error" id="interest-err"><svg class="icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><span></span></p></div>
+          </div>
+          <div class="field"><label for="property">Residence <span class="opt">(optional)</span></label><select class="input" id="property" name="property"></select></div>
+          <div class="field"><label for="message">Message <span class="opt">(optional)</span></label><textarea class="input" id="message" name="message" placeholder="Tell us about the home you have in mind, your timing, or any questions."></textarea></div>
+          <p class="form-note"><svg class="icon" style="width:18px;height:18px"><use href="#i-lock"/></svg>Your details are used only to reply to this enquiry. This demo form doesn't send or store anything.</p>
+          <div><button class="btn btn-primary" type="submit"><span class="label">Send enquiry</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button></div>
+        </form>
+        <div class="success-panel" role="status" aria-live="polite">
+          <span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>
+          <h2 class="h2">Thank you, <span class="first-name"></span>.</h2>
+          <p class="body-l secondary" style="margin:0">An advisor would normally reply within one working day.</p>
+          <p class="demo-note">This is a portfolio demo, so no message was sent and nothing was stored.</p>
+          <div><button class="btn btn-ghost send-another" type="button">Send another enquiry</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="layout.js"></script><script src="board.js"></script><script src="photos.js"></script><script src="data.js"></script><script src="render.js"></script>
+<script>ESTORA.contact();</script>
+</body>
+</html>

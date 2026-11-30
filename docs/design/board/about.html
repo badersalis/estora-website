@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Estora</title>
+<meta name="description" content="Estora is a boutique international agency for exceptional homes in Europe and the United States. (Fictional portfolio concept.)">
+<link rel="icon" href="/docs/brand/estora-app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script><!-- board only: Figma capture (D-012); never ship -->
+</head>
+<body data-page="about">
+<main id="main">
+  <section class="container" style="padding-top:96px;padding-bottom:var(--section)">
+    <div class="split" style="align-items:end">
+      <div class="stack">
+        <span class="overline accent">About Estora</span>
+        <h1 class="display-l">A boutique agency for <em>exceptional</em> homes</h1>
+        <p class="body-l secondary">Estora was founded in London in 2009 on a simple idea: that the most remarkable homes deserve to be represented by people who know them intimately. Today our advisors work across eight markets in Europe and the United States, with offices in London, New York and Marbella.</p>
+      </div>
+      <div class="arch-frame arch" data-arch-reveal style="aspect-ratio:1/1.08"><img src="/assets/photos/about/01-architectural-detail.jpg" alt="Pine shadows on white stucco under a Mediterranean sun" style="object-position:50% 0"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head"><h2 class="h1" id="values-title">What guides us</h2></div>
+      <div class="values">
+        <div class="value" data-reveal><span class="num">01</span><h3 class="h3">Curation over volume</h3><p class="secondary">We represent a small number of homes at a time, so each receives the attention it deserves.</p></div>
+        <div class="value" data-reveal style="--d:100ms"><span class="num">02</span><h3 class="h3">Local, first-hand knowledge</h3><p class="secondary">Our advisors live in the markets they cover and have walked through every home they present.</p></div>
+        <div class="value" data-reveal style="--d:200ms"><span class="num">03</span><h3 class="h3">Discretion, always</h3><p class="secondary">Many of our clients value privacy above all. Conversations, viewings and transactions stay confidential.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inverse" aria-labelledby="services-title">
+    <div class="container" style="padding-top:var(--section);padding-bottom:var(--section)">
+      <div class="section-head"><div><span class="overline accent">How we help</span><h2 class="h1" id="services-title" style="margin-top:16px">Services</h2></div></div>
+      <div class="services">
+        <div class="service"><h3 class="h4">Buying</h3><p class="small muted">Search, viewings and negotiation for primary and second homes, on and off the market.</p></div>
+        <div class="service"><h3 class="h4">Selling</h3><p class="small muted">Valuation, presentation and a discreet route to qualified international buyers.</p></div>
+        <div class="service"><h3 class="h4">Investment advice</h3><p class="small muted">Market insight and long-term perspective for family offices and private investors.</p></div>
+        <div class="service"><h3 class="h4">Relocation</h3><p class="small muted">Introductions to schools, lawyers and local specialists when you move.</p></div>
+      </div>
+      <div class="stats" id="stats" style="margin-top:96px"></div>
+      <p class="small muted" style="margin:40px 0 0">Figures are fictional, created for this portfolio concept.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head"><div><span class="overline accent">The people</span><h2 class="h1" id="team-title" style="margin-top:16px">Our advisors</h2></div><p class="secondary" style="max-width:40ch;margin:0">A small team with deep roots in the places they represent.</p></div>
+      <div class="team" id="team"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="faq-title">
+    <div class="container split" style="align-items:start">
+      <div><h2 class="h1" id="faq-title">Questions, answered</h2></div>
+      <div class="faq">
+        <details><summary>Do you work with international buyers?<svg class="icon plus"><use href="#i-plus"/></svg></summary><p>Most of our clients buy outside their home country. We coordinate viewings, introduce trusted lawyers and tax advisors, and stay with you through completion.</p></details>
+        <details><summary>Can I view a home by video?<svg class="icon plus"><use href="#i-plus"/></svg></summary><p>Yes. Your advisor can walk you through any residence live by video, followed by an in-person viewing when you are ready.</p></details>
+        <details><summary>Do you represent homes that are not listed?<svg class="icon plus"><use href="#i-plus"/></svg></summary><p>Many of our homes change hands privately. Tell us what you are looking for and we will let you know discreetly when something suitable comes up.</p></details>
+        <details><summary>How do you value a home I want to sell?<svg class="icon plus"><use href="#i-plus"/></svg></summary><p>Your advisor visits, studies recent comparable sales and current demand, and gives you a written valuation with a recommended strategy.</p></details>
+        <details><summary>Which markets do you cover?<svg class="icon plus"><use href="#i-plus"/></svg></summary><p>Marbella, Lake Como, the Côte d'Azur and Comporta in Europe; Malibu, the Hamptons, Aspen and Miami Beach in the United States.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="layout.js"></script><script src="board.js"></script><script src="photos.js"></script><script src="data.js"></script><script src="render.js"></script>
+<script>
+  ESTORA.home && (document.getElementById("stats").innerHTML = ESTORA.stats.map(([n, l]) => `<div class="stat"><span class="num">${n}</span><span class="small muted">${l}</span></div>`).join(""));
+  document.getElementById("team").innerHTML = Object.values(ESTORA.advisors).map((a, i) => `<div class="team-card" data-reveal style="--d:${i * 80}ms"><span class="monogram-avatar" aria-hidden="true">${a.initials[0]}</span><div><h3 class="h3">${a.name}</h3><p class="small secondary" style="margin:4px 0 0">${a.role}</p><p class="small muted" style="margin:2px 0 0">${a.office}</p></div></div>`).join("");
+  EstoraReveal();
+</script>
+</body>
+</html>

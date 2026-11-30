@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estora: Arch Reveal + Residence Card Hover (throwaway prototype)</title>
+<!--
+  THROWAWAY PROTOTYPE, phase 2 (creative-technologist), 2026-11-30.
+  Not production code. Fully self-contained: no network requests, no fonts, no images.
+  "Images" are CSS-gradient placeholders in the Estora palette. System serif stands in for Instrument Serif.
+
+  How to use
+  - Scroll down: arch tiles open once as they enter the viewport.
+  - Hover or Tab onto the residence cards (keyboard focus mirrors hover).
+  - Reduced motion: use the "Simulate reduced motion" toggle, or emulate the real media query:
+      Chrome/Edge DevTools > Ctrl+Shift+P > "Emulate CSS prefers-reduced-motion: reduce"
+      Firefox: about:config > ui.prefersReducedMotion = 1
+      Safari/macOS: System Settings > Accessibility > Display > Reduce motion
+    The page reacts at runtime (no reload needed).
+  - Touch emulation: DevTools device mode; the arrow button is always visible on (hover: none).
+  - Capture modes (Phase 10 contract, see docs/design/motion-spec.md section 7):
+      ?capture=1            every animation jumps to its end state; controls and fps meter hidden
+      ?capture=1&hover=2    as above, and residence card #2 is forced into its hover state
+      ?capture=timeline     everything triggered but paused at t=0; drive it with window.__fx.seek(ms)
+-->
+<script>
+  /* Mirrors the production inline <head> script (src/lib/fx/head-script.ts):
+     sets html.fx before first paint so below-the-fold reveals start closed without a flash,
+     and removes it again if the fx runtime never boots (content is never left hidden). */
+  (function () {
+    var d = document.documentElement, q = new URLSearchParams(location.search), c = q.get('capture');
+    d.classList.add('fx');
+    if (c === '1') d.classList.add('fx-capture');
+    if (c === 'timeline') d.classList.add('fx-timeline');
+    setTimeout(function () { if (!window.__fxReady) d.classList.remove('fx'); }, 3000);
+  })();
+</script>
+<style>
+  /* ---------- Tokens (names match docs/design/visual-direction.md and motion-spec.md) ---------- */
+  :root {
+    --color-navy-950: #0A1424; --color-navy-900: #0F1D33; --color-navy-800: #1A2B47;
+    --color-navy-600: #3A4D6E; --color-navy-300: #A9B4C7;
+    --color-porcelain: #F5F3EE; --color-white: #FFFFFF;
+    --color-stone-200: #E4DFD5; --color-stone-500: #6E685D;
+    --color-brass-400: #C2A878; --color-brass-600: #7A5F30;
+
+    --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --motion-duration-fast: 180ms;
+    --motion-duration-base: 320ms;
+    --motion-duration-slow: 640ms;
+    --motion-duration-reveal: 900ms;   /* proposed addition: arch clip */
+    --motion-duration-slower: 1000ms;
+    --motion-duration-hero: 1400ms;
+    --motion-stagger: 80ms;
+    --motion-distance-rise: 24px;
+    --motion-distance-arrow: 12px;
+    --motion-scale-arch: 1.08;
+    --motion-scale-hero: 1.06;
+    --motion-scale-card: 1.04;
+    /* Closed arch = a 24cqw-wide arch at bottom centre, rising to 54% of the tile height. */
+    --arch-closed-w: 24cqw;
+    --arch-closed-top: 46%;
+    --arch-open-w: 84cqw;     /* intermediate keyframe (55%): a wide arch, still semicircular */
+    --arch-open-top: 8%;
+    --motion-ease-arch-grow: cubic-bezier(0.33, 0, 0.2, 1);
+
+    --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-ui: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (max-width: 640px) { :root { --arch-closed-w: 36cqw; } }
+
+  * { box-sizing: border-box; }
+  html { background: var(--color-porcelain); color: var(--color-navy-950); }
+  body { margin: 0; font: 400 16px/1.6 var(--font-ui); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--color-navy-950); outline-offset: 4px; }
+  .on-navy :focus-visible { outline-color: var(--color-brass-400); }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 64px; }
+  @media (max-width: 1024px) { .wrap { padding: 0 40px; } }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+  .overline { font: 500 12px/1.4 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--color-brass-600); margin: 0 0 16px; }
+  .on-navy .overline { color: var(--color-brass-400); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; }
+  section { padding: 160px 0; }
+  @media (max-width: 640px) { section { padding: 80px 0; } }
+
+  /* ---------- Placeholder "photography" (CSS gradients only) ---------- */
+  .ph { position: absolute; inset: 0; background-color: var(--color-navy-800); }
+  .ph--dusk {
+    background:
+      linear-gradient(to top, var(--color-navy-800) 0 22%, transparent 22%),
+      linear-gradient(to top, transparent 22%, var(--color-navy-900) 22% 40%, transparent 40%) 18% 0 / 30% 100% no-repeat,
+      radial-gradient(circle at 70% 60%, rgba(245,243,238,.9) 0 2.5%, rgba(245,243,238,0) 3%),
+      linear-gradient(180deg, var(--color-navy-800) 0%, var(--color-navy-600) 42%, var(--color-brass-400) 80%, var(--color-stone-200) 100%);
+  }
+  .ph--day {
+    background:
+      linear-gradient(to top, #d9d2c3 0 18%, transparent 18%),
+      linear-gradient(90deg, transparent 0 12%, var(--color-white) 12% 58%, transparent 58%) 0 100% / 100% 52% no-repeat,
+      linear-gradient(90deg, transparent 0 22%, var(--color-navy-600) 22% 30%, transparent 30% 40%, var(--color-navy-600) 40% 48%, transparent 48%) 0 78% / 100% 18% no-repeat,
+      linear-gradient(180deg, #B9C6D8 0%, #DCE3EC 60%, var(--color-porcelain) 100%);
+  }
+  .ph--interior {
+    background:
+      linear-gradient(to top, #cfc6b4 0 20%, transparent 20%),
+      radial-gradient(ellipse 22% 34% at 50% 54%, var(--color-brass-400) 0 98%, transparent 100%),
+      linear-gradient(90deg, var(--color-stone-200) 0 18%, var(--color-porcelain) 18% 82%, var(--color-stone-200) 82%);
+  }
+  .ph--night {
+    background:
+      linear-gradient(to top, var(--color-navy-800) 0 30%, transparent 30%),
+      linear-gradient(90deg, transparent 0 30%, rgba(194,168,120,.85) 30% 34%, transparent 34% 52%, rgba(194,168,120,.6) 52% 55%, transparent 55%) 0 76% / 100% 10% no-repeat,
+      radial-gradient(circle at 24% 22%, rgba(245,243,238,.85) 0 1.6%, transparent 2%),
+      linear-gradient(180deg, var(--color-navy-950) 0%, var(--color-navy-900) 55%, var(--color-navy-800) 100%);
+  }
+  .ph--stone {
+    background:
+      linear-gradient(to top, var(--color-navy-900) 0 14%, transparent 14%),
+      linear-gradient(180deg, transparent 0 30%, #b8ab92 30% 86%, transparent 86%) 50% 0 / 60% 100% no-repeat,
+      linear-gradient(180deg, #8FA3BD 0%, #C9D2DD 70%, var(--color-stone-200) 100%);
+  }
+
+  /* ========== 1. HERO SETTLE (pure CSS, no JS) ========== */
+  .hero { position: relative; height: min(92vh, 860px); min-height: 560px; overflow: hidden; color: var(--color-white); padding: 0; }
+  .hero__media { position: absolute; inset: 0; }
+  .hero__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,36,0) 35%, rgba(10,20,36,.72) 100%); }
+  .hero__content { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 96px; }
+  .hero h1 { font-size: clamp(56px, 8.4vw, 120px); line-height: .95; letter-spacing: -.02em; max-width: 14ch; }
+  .hero h1 em { font-style: italic; }
+  .line { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
+  .line > span { display: block; }
+  .hero__cta { display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; }
+  .btn { font: 500 15px/1 var(--font-ui); letter-spacing: .02em; padding: 18px 28px; border-radius: 999px; text-decoration: none; display: inline-block; }
+  .btn--light { background: var(--color-white); color: var(--color-navy-950); }
+  .btn--ghost { border: 1px solid rgba(255,255,255,.6); color: var(--color-white); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.rm-sim) .hero__media { animation: fx-hero-settle var(--motion-duration-hero) var(--motion-ease-out) both; }
+    html:not(.rm-sim) .line > span { animation: fx-line-rise var(--motion-duration-slower) var(--motion-ease-out) both;
+      animation-delay: calc(200ms + var(--i, 0) * var(--motion-stagger)); }
+    html:not(.rm-sim) .hero__cta { animation: fx-fade var(--motion-duration-slow) var(--motion-ease-out) 700ms both; }
+  }
+  /* LCP rule: the hero image is never opacity 0; only transform animates. */
+  @keyframes fx-hero-settle { from { transform: scale(var(--motion-scale-hero)); } to { transform: none; } }
+  @keyframes fx-line-rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes fx-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ========== 2. ARCH REVEAL ==========
+     Technique: clip-path: inset(... round ...) on .arch__clip, animated to inset(0 round 0).
+     - inset() + round is interpolable in Chrome, Safari and Firefox (same basic-shape function at both ends).
+     - The arch radii use cqw (container query units, .arch is an inline-size container), so the closed state
+       is a true semicircle at any tile size and aspect ratio. Percent radii were avoided on purpose: they
+       resolve per axis (elliptical) and their reference box has not been consistent across engines.
+     - No JS geometry, no SVG mask, no path() (px only, not responsive), no shape() (not yet in all engines).
+     - If cqw or clip-path were unsupported the declaration is dropped and the full image shows.
+     - The closed state only exists under html.fx + no-preference + not yet revealed: without JS, with
+       reduced motion, or in capture mode, the image is simply full. */
+  .arch { position: relative; container-type: inline-size; aspect-ratio: var(--ratio, 3 / 4); overflow: hidden; background: transparent; }
+  .arch__clip { position: absolute; inset: 0; }
+  .arch__media { position: absolute; inset: 0; }
+  .arch__media .ph { inset: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.fx:not(.rm-sim):not(.fx-capture) .arch:not(.is-revealed) .arch__clip {
+      clip-path: inset(var(--arch-closed-top) calc((100% - var(--arch-closed-w)) / 2) 0 calc((100% - var(--arch-closed-w)) / 2)
+                       round calc(var(--arch-closed-w) / 2) calc(var(--arch-closed-w) / 2) 0 0);
+    }
+    html.fx:not(.rm-sim):not(.fx-capture) .arch:not(.is-revealed) .arch__media { transform: scale(var(--motion-scale-arch)); }
+    html.fx:not(.rm-sim):not(.fx-capture) .arch.is-revealed .arch__clip {
+      animation: fx-arch-open var(--motion-duration-reveal) var(--motion-ease-out) var(--fx-delay, 0ms) both;
+    }
+    html.fx:not(.rm-sim):not(.fx-capture) .arch.is-revealed .arch__media {
+      animation: fx-arch-settle var(--motion-duration-slower) var(--motion-ease-out) var(--fx-delay, 0ms) both;
+    }
+  }
+  /* Two segments, tuned after review of seek() frames: with a single ease-out segment the arch read for
+     only ~100 ms before the shoulders squared off. Segment 1 grows the arch while it stays a true semicircle
+     (radius = half its width); segment 2 squares the shoulders and fills the frame. Total stays 900 ms. */
+  @keyframes fx-arch-open {
+    0%   { clip-path: inset(var(--arch-closed-top) calc((100% - var(--arch-closed-w)) / 2) 0 calc((100% - var(--arch-closed-w)) / 2)
+                             round calc(var(--arch-closed-w) / 2) calc(var(--arch-closed-w) / 2) 0 0);
+           animation-timing-function: var(--motion-ease-arch-grow); }
+    55%  { clip-path: inset(var(--arch-open-top) calc((100% - var(--arch-open-w)) / 2) 0 calc((100% - var(--arch-open-w)) / 2)
+                             round calc(var(--arch-open-w) / 2) calc(var(--arch-open-w) / 2) 0 0);
+           animation-timing-function: var(--motion-ease-out); }
+    100% { clip-path: inset(0 0 0 0 round 0 0 0 0); }
+  }
+  @keyframes fx-arch-settle { from { transform: scale(var(--motion-scale-arch)); } to { transform: none; } }
+
+  /* Reveal (opacity + 24px rise) for the copy next to the arch: same trigger runtime. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.fx:not(.rm-sim):not(.fx-capture) .reveal:not(.is-revealed) { opacity: 0; transform: translateY(var(--motion-distance-rise)); }
+    html.fx:not(.rm-sim):not(.fx-capture) .reveal.is-revealed { animation: fx-rise var(--motion-duration-slow) var(--motion-ease-out) var(--fx-delay, 0ms) both; }
+  }
+  @keyframes fx-rise { from { opacity: 0; transform: translateY(var(--motion-distance-rise)); } to { opacity: 1; transform: none; } }
+
+  .teaser { display: grid; grid-template-columns: 5fr 6fr; gap: 96px; align-items: center; }
+  .teaser h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 24px; }
+  .teaser p { font-size: 18px; color: var(--color-navy-600); max-width: 46ch; }
+  @media (max-width: 900px) { .teaser { grid-template-columns: 1fr; gap: 48px; } }
+
+  .markets { background: var(--color-navy-950); color: var(--color-white); }
+  .markets h2 { font-size: clamp(30px, 3.4vw, 40px); margin-bottom: 48px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .tile figcaption { margin-top: 16px; font: 500 12px/1.4 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--color-navy-300); }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+  /* ========== 3. RESIDENCE CARD HOVER (pure CSS) ========== */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; gap: 48px; } }
+  .card { display: block; text-decoration: none; color: inherit; outline-offset: 6px; }
+  .card__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-stone-200); }
+  .card__img { position: absolute; inset: 0; transition: transform var(--motion-duration-slow) var(--motion-ease-out); }
+  .card__tag { position: absolute; top: 16px; left: 16px; background: var(--color-white); color: var(--color-navy-950);
+    font: 500 12px/1 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; }
+  .card__go { position: absolute; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 999px;
+    background: var(--color-navy-900); color: var(--color-white); display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(255,255,255,.4);
+    transition: transform var(--motion-duration-base) var(--motion-ease-out) 60ms, opacity var(--motion-duration-base) var(--motion-ease-out) 60ms; }
+  .card__body { padding-top: 20px; }
+  .card__name { font: 400 28px/1.2 var(--font-display); position: relative; display: inline-block; margin: 0 0 4px; }
+  .card__name::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-brass-600);
+    transform: scaleX(0); transform-origin: left center; transition: transform var(--motion-duration-base) var(--motion-ease-out); }
+  .card__meta { font-size: 14px; color: var(--color-stone-500); margin: 0 0 12px; }
+  .card__row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--color-stone-200); padding-top: 12px; }
+  .card__price { font: 500 20px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; }
+  .card__specs { font-size: 14px; color: var(--color-navy-600); font-variant-numeric: tabular-nums; }
+
+  /* Pointer devices: arrow hidden until hover/focus. Touch (hover: none): always visible, no scale. */
+  @media (hover: hover) and (pointer: fine) {
+    .card .card__go { opacity: 0; transform: translateX(var(--motion-distance-arrow)); }
+    .card:hover .card__go, .card:focus-visible .card__go, .card.force-hover .card__go { opacity: 1; transform: none; }
+  }
+  .card:hover .card__name::after, .card:focus-visible .card__name::after, .card.force-hover .card__name::after { transform: scaleX(1); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html:not(.rm-sim) .card:hover .card__img, html:not(.rm-sim) .card:focus-visible .card__img,
+    html:not(.rm-sim) .card.force-hover .card__img { transform: scale(var(--motion-scale-card)); }
+  }
+  /* Reduced motion: keep the underline + arrow state change, drop scale and slides (instant). */
+  @media (prefers-reduced-motion: reduce) {
+    .card__img, .card__go, .card__name::after { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+    .card .card__go { transform: none !important; }
+  }
+  .rm-sim .card__img, .rm-sim .card__go, .rm-sim .card__name::after { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  .rm-sim .card .card__go { transform: none !important; }
+
+  /* ---------- Capture modes ---------- */
+  .fx-capture *, .fx-capture *::before, .fx-capture *::after {
+    animation-delay: 0s !important; animation-duration: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important;
+  }
+  .fx-capture .lab, .fx-timeline .lab { display: none; }
+
+  /* ---------- Prototype controls (not part of the design) ---------- */
+  .lab { position: fixed; z-index: 10; right: 16px; bottom: 16px; background: var(--color-white); color: var(--color-navy-950);
+    border: 1px solid var(--color-stone-200); box-shadow: 0 24px 48px -24px rgba(10,20,36,.28); padding: 14px 16px; font-size: 13px; line-height: 1.5; max-width: 300px; }
+  .lab strong { display: block; font-weight: 600; margin-bottom: 6px; }
+  .lab label { display: flex; gap: 8px; align-items: center; margin: 6px 0; cursor: pointer; }
+  .lab button { font: inherit; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-navy-600); background: transparent; cursor: pointer; }
+  .lab .muted { color: var(--color-stone-500); }
+  .proto-note { font-size: 14px; color: var(--color-stone-500); padding: 24px 0; border-bottom: 1px solid var(--color-stone-200); }
+</style>
+</head>
+<body>
+
+<div class="lab" role="region" aria-label="Prototype controls">
+  <strong>Prototype controls</strong>
+  <label><input type="checkbox" id="rmSim"> Simulate reduced motion</label>
+  <div class="muted">OS setting: <span id="rmReal">-</span></div>
+  <div class="muted">rAF fps (indicative): <span id="fps">-</span></div>
+  <div style="margin-top:8px"><button type="button" id="replay">Replay all</button></div>
+</div>
+
+<header class="hero on-navy" aria-label="Hero Settle demo">
+  <div class="hero__media"><div class="ph ph--dusk" role="img" aria-label="Placeholder: villa facade at dusk"></div></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__content wrap">
+    <p class="overline">Estora · International Homes</p>
+    <h1><span class="line"><span style="--i:0">Exceptional homes,</span></span><span class="line"><span style="--i:1"><em>thoughtfully</em> placed.</span></span></h1>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="#residences">View the portfolio</a>
+      <a class="btn btn--ghost" href="#teaser">Speak with an advisor</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap proto-note">Throwaway prototype (phase 2). Placeholder gradients stand in for photography; system serif stands in for Instrument Serif. Scroll to trigger the Arch Reveal; hover or Tab through the residence cards.</div>
+
+<section id="teaser">
+  <div class="wrap teaser">
+    <div class="arch" style="--ratio: 4 / 5">
+      <div class="arch__clip"><div class="arch__media"><div class="ph ph--interior" role="img" aria-label="Placeholder: interior with arched doorway"></div></div></div>
+    </div>
+    <div>
+      <p class="overline reveal">The agency</p>
+      <h2 class="reveal" style="--fx-delay:80ms">A small house for a small number of exceptional homes.</h2>
+      <p class="reveal" style="--fx-delay:160ms">Placeholder copy. Arch Reveal: clip-path opens from a narrow arch at the bottom centre to the full frame over 900 ms while the image settles from 1.08 to 1 over 1000 ms, ease-out cubic-bezier(0.16, 1, 0.3, 1). Once only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="markets on-navy">
+  <div class="wrap">
+    <p class="overline reveal">Markets</p>
+    <h2 class="reveal" style="--fx-delay:80ms">Europe and the United States</h2>
+    <div class="tiles">
+      <figure class="tile" style="margin:0"><div class="arch" style="--fx-delay:0ms"><div class="arch__clip"><div class="arch__media"><div class="ph ph--day" role="img" aria-label="Placeholder: Marbella"></div></div></div></div><figcaption>Marbella</figcaption></figure>
+      <figure class="tile" style="margin:0"><div class="arch" style="--fx-delay:80ms"><div class="arch__clip"><div class="arch__media"><div class="ph ph--stone" role="img" aria-label="Placeholder: Lake Como"></div></div></div></div><figcaption>Lake Como</figcaption></figure>
+      <figure class="tile" style="margin:0"><div class="arch" style="--fx-delay:160ms"><div class="arch__clip"><div class="arch__media"><div class="ph ph--night" role="img" aria-label="Placeholder: Malibu"></div></div></div></div><figcaption>Malibu</figcaption></figure>
+      <figure class="tile" style="margin:0"><div class="arch" style="--fx-delay:240ms"><div class="arch__clip"><div class="arch__media"><div class="ph ph--dusk" role="img" aria-label="Placeholder: Aspen"></div></div></div></div><figcaption>Aspen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="residences">
+  <div class="wrap">
+    <p class="overline">Featured residences</p>
+    <h2 style="font-size:clamp(30px,3.4vw,40px);margin-bottom:48px">Residence Card Hover</h2>
+    <div class="cards">
+      <a class="card" href="#residences" data-card="1">
+        <div class="card__frame"><div class="card__img"><div class="ph ph--day" role="img" aria-label="Placeholder: Villa Alcazaba"></div></div>
+          <span class="card__tag">For sale</span><span class="card__go" aria-hidden="true">&rarr;</span></div>
+        <div class="card__body"><h3 class="card__name">Villa Alcazaba</h3><p class="card__meta">Sierra Blanca, Marbella</p>
+          <div class="card__row"><span class="card__price">&euro;8,400,000</span><span class="card__specs">6 bd · 7 ba · 780 m²</span></div></div>
+      </a>
+      <a class="card" href="#residences" data-card="2">
+        <div class="card__frame"><div class="card__img"><div class="ph ph--stone" role="img" aria-label="Placeholder: Casa Tremezzo"></div></div>
+          <span class="card__tag">New</span><span class="card__go" aria-hidden="true">&rarr;</span></div>
+        <div class="card__body"><h3 class="card__name">Casa Tremezzo</h3><p class="card__meta">Tremezzina, Lake Como</p>
+          <div class="card__row"><span class="card__price">&euro;12,900,000</span><span class="card__specs">8 bd · 9 ba · 1,050 m²</span></div></div>
+      </a>
+      <a class="card" href="#residences" data-card="3">
+        <div class="card__frame"><div class="card__img"><div class="ph ph--night" role="img" aria-label="Placeholder: Point Dume residence"></div></div>
+          <span class="card__tag">For sale</span><span class="card__go" aria-hidden="true">&rarr;</span></div>
+        <div class="card__body"><h3 class="card__name">Point Dume House</h3><p class="card__meta">Point Dume, Malibu</p>
+          <div class="card__row"><span class="card__price">$18,750,000</span><span class="card__specs">5 bd · 6 ba · 7,200 sq ft</span></div></div>
+      </a>
+    </div>
+    <p class="proto-note" style="border:0">All names and prices are fictional placeholders.</p>
+  </div>
+</section>
+
+<script>
+  /* Mirrors src/lib/fx/reveal.ts: one IntersectionObserver, once per element, no per-frame JS. */
+  (function () {
+    var d = document.documentElement, q = new URLSearchParams(location.search), capture = q.get('capture');
+    var targets = function () { return document.querySelectorAll('.arch, .reveal'); };
+    var io;
+    function observe() {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-revealed'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+      targets().forEach(function (el) { io.observe(el); });
+    }
+    function revealAll() { targets().forEach(function (el) { el.classList.add('is-revealed'); }); }
+
+    if (capture === '1' || capture === 'timeline') {
+      revealAll();
+      var hv = parseInt(q.get('hover') || '', 10);
+      if (hv) { var c = document.querySelector('[data-card="' + hv + '"]'); if (c) c.classList.add('force-hover'); }
+    } else {
+      observe();
+    }
+
+    /* ?capture=timeline: freeze every CSS animation at t=0, expose a deterministic seek for frame-by-frame capture. */
+    window.__fx = {
+      seek: function (ms) {
+        document.getAnimations().forEach(function (a) { a.pause(); a.currentTime = ms; });
+        return ms;
+      },
+      revealAll: revealAll
+    };
+    if (capture === 'timeline') requestAnimationFrame(function () { window.__fx.seek(0); });
+    window.__fxReady = true;
+
+    /* Controls */
+    var mq = matchMedia('(prefers-reduced-motion: reduce)');
+    var rmReal = document.getElementById('rmReal');
+    var showReal = function () { rmReal.textContent = mq.matches ? 'reduce' : 'no-preference'; };
+    showReal(); mq.addEventListener('change', showReal);
+    document.getElementById('rmSim').addEventListener('change', function (e) { d.classList.toggle('rm-sim', e.target.checked); });
+    document.getElementById('replay').addEventListener('click', function () {
+      if (io) io.disconnect();
+      targets().forEach(function (el) { el.classList.remove('is-revealed'); });
+      var hero = document.querySelector('.hero'); var p = hero.parentNode, n = hero.nextSibling;
+      p.removeChild(hero); void document.body.offsetHeight; p.insertBefore(hero, n); /* restart CSS animations */
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () { requestAnimationFrame(observe); });
+    });
+
+    /* Indicative fps counter (rAF ticks per second). Not a substitute for a throttled performance trace. */
+    if (!capture) {
+      var fpsEl = document.getElementById('fps'), frames = 0, t0 = performance.now();
+      (function tick(t) { frames++; if (t - t0 >= 1000) { fpsEl.textContent = Math.round(frames * 1000 / (t - t0)); frames = 0; t0 = t; } requestAnimationFrame(tick); })(t0);
+    }
+  })();
+</script>
+</body>
+</html>

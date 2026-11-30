@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Properties | Estora</title>
+<meta name="description" content="Browse Estora's curated collection of luxury residences in Europe and the United States. (Fictional portfolio concept.)">
+<link rel="icon" href="/docs/brand/estora-app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script><!-- board only: Figma capture (D-012); never ship -->
+</head>
+<body data-page="properties">
+<main id="main">
+  <section class="container page-top" style="padding-top:96px;padding-bottom:48px">
+    <span class="overline accent">The collection</span>
+    <div class="section-head" style="margin:16px 0 0">
+      <h1 class="display-l" data-reveal>Residences of <em>distinction</em></h1>
+      <p class="secondary body-l" style="max-width:40ch;margin:0">Eight homes, personally selected across the Riviera, the Lakes, the Atlantic coast and the American West. Each one is presented by an advisor who knows it well.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:var(--section)" aria-labelledby="list-title"><h2 class="sr-only" id="list-title">Property list</h2>
+    <div class="filters" id="filters"></div>
+    <div class="card-grid" id="grid"></div>
+  </section>
+  <section class="cta-band" aria-labelledby="cta-title">
+    <img src="/assets/photos/cta/01-evening-terrace.jpg" alt="" loading="lazy">
+    <div class="container">
+      <span class="overline" style="color:var(--color-text-accent-inverse)">Off-market</span>
+      <h2 class="display-l" id="cta-title" style="max-width:15ch;margin-top:16px">Not every home is <em>listed</em>.</h2>
+      <p class="lede body-l">Many of our residences change hands privately. Tell us what you are looking for and we will let you know, discreetly.</p>
+      <a class="btn btn-light" href="contact.html">Speak with an advisor <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="layout.js"></script><script src="board.js"></script><script src="photos.js"></script><script src="data.js"></script><script src="render.js"></script>
+<script>ESTORA.portfolio();</script>
+</body>
+</html>

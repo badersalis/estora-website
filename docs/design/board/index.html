@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estora · Design board (checkpoint)</title>
+<link rel="icon" href="/docs/brand/estora-app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .board-nav { position: sticky; top: 0; z-index: 10; background: var(--color-bg-inverse); color: #fff; }
+  .board-nav .container { display: flex; gap: 28px; align-items: center; height: 64px; overflow-x: auto; }
+  .board-nav a { font-size: 14px; color: var(--color-text-inverse-muted); white-space: nowrap; } .board-nav a:hover { color: #fff; }
+  .b-sec { padding: 96px 0; border-bottom: 1px solid var(--color-border-default); }
+  .b-sec h2 { margin: 12px 0 40px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .sw { border: 1px solid var(--color-border-default); background: #fff; } .sw div { height: 96px; } .sw p { margin: 0; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+  .type-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--color-border-default); }
+  .type-row code { font-size: 12px; color: var(--color-text-muted); }
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .logo-grid > div { display: grid; place-items: center; min-height: 220px; border: 1px solid var(--color-border-default); padding: 32px; }
+  .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; } .comp { border: 1px solid var(--color-border-default); background: #fff; padding: 32px; display: grid; gap: 20px; align-content: start; }
+  .comp h3 { margin: 0; } .row-wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; } .screens a { border: 1px solid var(--color-border-default); background: #fff; padding: 20px; display: grid; gap: 6px; } .screens a:hover { border-color: var(--color-border-strong); }
+  .frames { display: grid; grid-template-columns: minmax(0,1fr) 392px; gap: 32px; align-items: start; }
+  .frame { border: 1px solid var(--color-border-default); background: #fff; } .frame header { padding: 10px 14px; font-size: 13px; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border-default); }
+  .frame .vp { overflow: hidden; position: relative; } .frame .vp iframe#fr-d { position: absolute; top: 0; left: 0; } .frame iframe { border: 0; display: block; transform-origin: 0 0; }
+  .qa td, .qa th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-border-default); font-size: 14px; vertical-align: top; } .qa { border-collapse: collapse; width: 100%; background: #fff; }
+  @media (max-width: 900px) { .comp-grid, .logo-grid, .frames { grid-template-columns: 1fr; } .type-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="board-nav" aria-label="Board"><div class="container">
+  <img src="/docs/brand/estora-lockup-white.svg" alt="Estora" height="22" style="height:22px;width:auto">
+  <a href="#identity">Identity</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#screens">Screens &amp; states</a><a href="#frames">Desktop + mobile</a><a href="#motion">Motion</a><a href="#qa">Design QA</a>
+</div></nav>
+<main class="container">
+  <section class="b-sec" style="padding-top:80px">
+    <span class="overline accent">Design checkpoint · 30 November 2026</span>
+    <h1 class="display-l" style="margin:16px 0 24px">Estora, <em>Quiet Arch</em> direction</h1>
+    <p class="body-l secondary" style="max-width:70ch">A light, editorial site with deep-navy bands. Instrument Serif carries the luxury, Instrument Sans the clarity, and an arch drawn from Mediterranean doorways becomes the monogram, the image frames and the signature scroll reveal. Fictional brand, portfolio concept designed &amp; built by bader.salis. Built as a free HTML design board (D-012) and imported into <a class="link" href="https://www.figma.com/design/s6ZgxHv51THpcPhClA8msr">the Figma file</a>.</p>
+  </section>
+
+  <section class="b-sec" id="identity">
+    <span class="overline accent">01 · Identity</span><h2 class="h1">Wordmark, monogram, icon</h2>
+    <div class="logo-grid">
+      <div style="background:var(--color-bg-page)"><img src="/docs/brand/estora-lockup-navy.svg" alt="Estora lockup, navy" style="width:80%"></div>
+      <div style="background:var(--color-bg-inverse)"><img src="/docs/brand/estora-lockup-white.svg" alt="Estora lockup, white" style="width:80%"></div>
+      <div style="background:var(--color-bg-page);gap:24px;grid-auto-flow:column"><img src="/docs/brand/estora-monogram-navy.svg" alt="Monogram" style="width:72px"><img src="/docs/brand/estora-app-icon.svg" alt="App icon" style="width:96px"></div>
+    </div>
+    <p class="small muted" style="margin-top:16px">Outlined from Instrument Serif (SIL OFL), tracking +0.22em. Arch = 1 : 1.25 doorway. Files: docs/brand/*.svg.</p>
+  </section>
+
+  <section class="b-sec" id="colour">
+    <span class="overline accent">02 · Colour</span><h2 class="h1">Navy, porcelain, a touch of brass</h2>
+    <div class="swatches" id="swatches"></div>
+    <p class="small muted" style="margin-top:16px">≈70% porcelain/white · 25% navy · ≤5% brass. Brass is decorative on light (use brass-600 for text). Contrast ratios in visual-direction.md §4.</p>
+  </section>
+
+  <section class="b-sec" id="type">
+    <span class="overline accent">03 · Typography</span><h2 class="h1">Instrument Serif + Instrument Sans</h2>
+    <div class="type-row"><code>display-xl · 120/95 serif</code><span class="display-xl">Exceptional homes</span></div>
+    <div class="type-row"><code>display-l · 80/100 serif</code><span class="display-l">Fewer homes. <em>Deeper</em> knowledge.</span></div>
+    <div class="type-row"><code>h1 · 56/105 serif</code><span class="h1">Featured residences</span></div>
+    <div class="type-row"><code>h3 · 28/120 serif</code><span class="h3">Villa Serena</span></div>
+    <div class="type-row"><code>h4 · 20/130 sans 500</code><span class="h4">Investment advice</span></div>
+    <div class="type-row"><code>body-l · 18/160 sans</code><span class="body-l">A curated collection of residences, with advisors who know every one of them personally.</span></div>
+    <div class="type-row"><code>price · 24/120 sans 500 tnum</code><span class="price">€12,500,000 · $24,500,000</span></div>
+    <div class="type-row"><code>overline · 12/140 sans 500 +16%</code><span class="overline">Golden Mile · Spain</span></div>
+  </section>
+
+  <section class="b-sec" id="components">
+    <span class="overline accent">04 · Components</span><h2 class="h1">Core components and states</h2>
+    <div class="comp-grid">
+      <div class="comp"><h3 class="h4">Buttons</h3>
+        <div class="row-wrap"><a class="btn btn-primary" href="#">Primary <svg class="icon arrow"><use href="#i-arrow"/></svg></a><button class="btn btn-primary is-loading" disabled>Sending…</button></div>
+        <div class="row-wrap" style="background:var(--color-bg-inverse);padding:20px;color:#fff"><a class="btn btn-light" href="#">Light</a><a class="btn btn-ghost" href="#">Ghost</a><a class="link" href="#">Text link <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        <p class="small muted" style="margin:0">Hover: navy-800 / arrow +4 px · Focus: 2 px ring (navy on light, brass on navy) · Min height 52 px.</p></div>
+      <div class="comp"><h3 class="h4">Filter chips</h3>
+        <div class="row-wrap"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Europe</button><button class="chip" aria-pressed="false">United States</button></div>
+        <p class="small muted" style="margin:0">Default · hover (navy-600 border) · selected (navy fill + brass dot, aria-pressed) · 44 px target.</p></div>
+      <div class="comp"><h3 class="h4">Form field states</h3>
+        <div class="field"><label for="f1">Full name</label><input class="input" id="f1" value="Alexandra Moreau"></div>
+        <div class="field has-error"><label for="f2">Email</label><input class="input" id="f2" value="alexandra@"><p class="error"><svg class="icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><span>Please enter a valid email address, e.g. name@example.com.</span></p></div></div>
+      <div class="comp"><h3 class="h4">Advisor + status</h3>
+        <div class="advisor"><span class="monogram-avatar" aria-hidden="true">L</span><div><p class="h4" style="margin:0">Lucía Ferrer</p><p class="small muted" style="margin:2px 0 0">Partner, Iberia · Marbella</p></div></div>
+        <div class="row-wrap"><span class="overline" style="background:#fff;border:1px solid var(--color-border-default);padding:7px 12px">Exclusive</span><span class="overline" style="background:#fff;border:1px solid var(--color-border-default);padding:7px 12px">New</span><span class="overline" style="background:#fff;border:1px solid var(--color-border-default);padding:7px 12px">Under offer</span></div>
+        <p class="small muted" style="margin:0">Monogram, never a stock face (D-009). Max one tag per card, on ≤ 4 of 8 cards.</p></div>
+    </div>
+    <div style="margin-top:24px" class="card-grid" id="cards"></div>
+    <p class="small muted">Residence card: 4:5 image, tag, location overline, serif name, price (tnum), labelled specs. Hover: image 1.04 + brass underline + arrow. Touch: arrow always visible.</p>
+  </section>
+
+  <section class="b-sec" id="screens">
+    <span class="overline accent">05 · Screens &amp; states</span><h2 class="h1">Open any screen (resize the window to see tablet and mobile)</h2>
+    <div class="screens">
+      <a href="home.html"><span class="h4">Home</span><span class="small muted">Hero, featured, agency, figures, markets, CTA</span></a>
+      <a href="properties.html"><span class="h4">Properties</span><span class="small muted">Filter chips (URL-synced), 8 cards</span></a>
+      <a href="properties.html?state=empty"><span class="h4">Properties · empty state</span><span class="small muted">Stale shared link (?type=penthouse): chips can’t produce zero results</span></a>
+      <a href="property.html?slug=villa-serena"><span class="h4">Detail · Villa Serena</span><span class="small muted">Gallery, specs, sticky enquiry</span></a>
+      <a href="property.html?slug=les-pins-blancs"><span class="h4">Detail · price on request</span><span class="small muted">Les Pins Blancs</span></a>
+      <a href="property.html?slug=red-mountain-lodge&amp;state=lightbox"><span class="h4">Detail · lightbox open</span><span class="small muted">Focus-trapped gallery</span></a>
+      <a href="about.html"><span class="h4">About</span><span class="small muted">Story, values, services, advisors, FAQ</span></a>
+      <a href="contact.html"><span class="h4">Contact · default</span><span class="small muted">Form + offices</span></a>
+      <a href="contact.html?property=villa-lucerna"><span class="h4">Contact · from a property</span><span class="small muted">Pre-selected residence + message</span></a>
+      <a href="contact.html?state=form-error"><span class="h4">Contact · errors</span><span class="small muted">Inline errors + summary</span></a>
+      <a href="contact.html?state=form-success"><span class="h4">Contact · success</span><span class="small muted">Demo note: nothing sent</span></a>
+      <a href="404.html"><span class="h4">404</span><span class="small muted">"This door leads nowhere."</span></a>
+      <a href="privacy.html"><span class="h4">Privacy</span><span class="small muted">No cookies, nothing collected</span></a>
+    </div>
+  </section>
+
+  <section class="b-sec" id="frames">
+    <span class="overline accent">06 · Desktop + mobile</span><h2 class="h1">Side by side</h2>
+    <label class="small" for="frame-page">Screen&nbsp;</label>
+    <select class="input" id="frame-page" style="max-width:320px;margin-bottom:24px">
+      <option value="home.html">Home</option><option value="properties.html">Properties</option><option value="property.html?slug=villa-serena">Detail</option><option value="about.html">About</option><option value="contact.html">Contact</option><option value="404.html">404</option>
+    </select>
+    <div class="frames">
+      <div class="frame"><header>Desktop · 1440</header><div class="vp" id="vp-d"><iframe id="fr-d" title="Desktop preview" width="1440" height="900"></iframe></div></div>
+      <div class="frame"><header>Mobile · 390</header><div class="vp"><iframe id="fr-m" title="Mobile preview" width="390" height="844"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="b-sec" id="motion">
+    <span class="overline accent">07 · Motion</span><h2 class="h1">Signature interactions</h2>
+    <ol class="body-l secondary" style="max-width:72ch;padding-left:20px">
+      <li><strong>Arch Reveal</strong>: images open from a narrow arch to the full frame (900 ms, image settles 1.08 → 1). Home agency teaser, markets, About. <a class="link" href="/docs/design/prototypes/arch-reveal.html">Prototype</a></li>
+      <li><strong>Hero Settle</strong>: photo settles 1.06 → 1 (1.4 s); headline lines rise through a mask (80 ms stagger). The image is never hidden (LCP-safe).</li>
+      <li><strong>Residence Card Hover</strong>: image 1.04 · brass underline · arrow slides in.</li>
+    </ol>
+    <p class="small muted">Plus section reveals, header transparent → solid, page cross-fade, Lenis smooth scroll (pointer devices). All off under reduced motion. Full spec: docs/design/motion-spec.md (D-013: CSS + one observer, ~7–8 KB JS).</p>
+  </section>
+
+  <section class="b-sec" id="qa" style="border:0">
+    <span class="overline accent">08 · Design QA</span><h2 class="h1">Checklist</h2>
+    <p class="secondary">See docs/design/figma.md for the full results.</p>
+  </section>
+</main>
+<script src="layout.js"></script>
+<script>document.querySelector('.site-header')?.remove(); document.querySelector('.skip')?.remove(); document.querySelector('#mobile-menu')?.remove();</script>
+<script src="board.js"></script><script src="photos.js"></script><script src="data.js"></script><script src="render.js"></script>
+<script>
+  const sw = [["navy-950","#0A1424","Ink, darkest bands"],["navy-900","#0F1D33","Primary buttons"],["navy-800","#1A2B47","Hover on navy"],["navy-600","#3A4D6E","Secondary text"],["navy-300","#A9B4C7","Muted text on navy"],["porcelain","#F5F3EE","Page background"],["white","#FFFFFF","Surfaces"],["stone-200","#E4DFD5","Hairlines"],["stone-500","#6E685D","Captions (5.0:1)"],["brass-400","#C2A878","Accent on navy"],["brass-600","#7A5F30","Accent text on light (5.4:1)"],["red-700","#B3261E","Errors"]];
+  document.getElementById("swatches").innerHTML = sw.map(([n,h,r]) => `<div class="sw"><div style="background:${h}"></div><p><strong>${n}</strong><br>${h}<br><span class="muted">${r}</span></p></div>`).join("");
+  document.getElementById("cards").innerHTML = ESTORA.properties.slice(0,3).map(p => ESTORA.card(p)).join(""); EstoraReveal();
+  const sel = document.getElementById("frame-page"), fd = document.getElementById("fr-d"), fm = document.getElementById("fr-m"), vp = document.getElementById("vp-d");
+  const fit = () => { const s = vp.clientWidth / 1440; fd.style.transform = `scale(${s})`; vp.style.height = (900 * s) + "px"; };
+  const load = () => { fd.src = sel.value + (sel.value.includes("?") ? "&" : "?") + "capture=1"; fm.src = fd.src; };
+  sel.onchange = load; addEventListener("resize", fit); load(); fit();
+</script>
+</body>
+</html>

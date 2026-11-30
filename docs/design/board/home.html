@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estora | Exceptional homes in Europe and the United States</title>
+<meta name="description" content="Estora is a boutique agency for exceptional homes in Europe's and America's most desirable places. (Fictional portfolio concept.)">
+<link rel="icon" href="/docs/brand/estora-app-icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="/assets/photos/hero/01-dusk-villa-pools.jpg" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script><!-- board only: Figma capture (D-012); never ship -->
+</head>
+<body data-page="home">
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media"><img src="/assets/photos/hero/01-dusk-villa-pools.jpg" alt="A contemporary villa glowing at dusk, its terraced pools reflecting the evening sky" fetchpriority="high" width="2560" height="1707"></div>
+    <div class="hero-content"><div class="container hero-grid">
+      <div>
+        <p class="overline fade-late" style="color:rgba(255,255,255,.88);margin:0 0 24px">Europe &amp; United States</p>
+        <h1 class="display-xl" id="hero-title"><span class="line-mask"><span style="--i:0">Exceptional homes,</span></span><span class="line-mask"><span style="--i:1"><em>thoughtfully</em> placed.</span></span></h1>
+        <p class="lede body-l fade-late">A curated collection of residences on the Riviera, the Lakes, the Atlantic and the Pacific, with advisors who know every one of them personally.</p>
+        <div class="hero-actions fade-late"><a class="btn btn-light" href="properties.html">View the portfolio <svg class="icon arrow"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="contact.html">Speak with an advisor</a></div>
+      </div>
+      <a class="hero-feature fade-late" href="property.html?slug=the-point-house">
+        <img src="/assets/photos/the-point-house/01-cover-dusk.jpg" alt="" loading="lazy">
+        <span><span class="overline">Featured residence</span><span class="h4" style="display:block;margin-top:4px">The Point House</span><span class="small" style="opacity:.8">Malibu, California · $24,500,000</span></span>
+      </a>
+    </div></div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head"><div><span class="overline accent">The collection</span><h2 class="h1" id="featured-title" data-reveal>Featured residences</h2></div>
+        <a class="link" href="properties.html">View all 8 properties <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="card-grid featured" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="agency-title">
+    <div class="container split">
+      <div class="stack">
+        <span class="overline accent">The agency</span>
+        <h2 class="display-l" id="agency-title" data-reveal>Fewer homes. <em>Deeper</em> knowledge.</h2>
+        <p class="body-l secondary" data-reveal style="--d:80ms">Estora represents a small number of exceptional residences at a time. Each is visited, photographed and understood by an advisor who lives in the market, so every conversation starts with real knowledge, not a listing sheet.</p>
+        <p data-reveal style="--d:160ms"><a class="link" href="about.html">Our approach <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="duo">
+        <div class="arch-frame arch" data-arch-reveal><img src="/assets/photos/about/01-architectural-detail.jpg" alt="Pine shadows on white stucco under a Mediterranean sun" loading="lazy" style="object-position:50% 20%"></div>
+        <div class="arch-frame" data-arch-reveal style="--d:140ms"><img src="/assets/photos/villa-serena/02-living-room.jpg" alt="A bright living room opening onto a pool terrace" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inverse" aria-label="Estora in figures">
+    <div class="container" style="padding-top:96px;padding-bottom:96px">
+      <div class="stats" id="stats"></div>
+      <p class="small muted" style="margin:40px 0 0">Figures are fictional, created for this portfolio concept.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="markets-title">
+    <div class="container">
+      <div class="section-head"><div><span class="overline accent">Our markets</span><h2 class="h1" id="markets-title" data-reveal>Eight places worth living</h2></div>
+        <p class="secondary" style="max-width:38ch;margin:0">Four in Europe, four in the United States. Each one chosen for its light, its landscape and its long-term value.</p></div>
+      <div class="markets" id="markets"></div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <img src="/assets/photos/cta/01-evening-terrace.jpg" alt="" loading="lazy">
+    <div class="container">
+      <span class="overline" style="color:var(--color-text-accent-inverse)">Private advice</span>
+      <h2 class="display-l" id="cta-title" style="max-width:14ch;margin-top:16px" data-reveal>Begin a <em>private</em> conversation.</h2>
+      <p class="lede body-l">Tell us what you are looking for. An advisor in the right market will reply personally, in confidence.</p>
+      <a class="btn btn-light" href="contact.html">Speak with an advisor <svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="layout.js"></script><script src="board.js"></script><script src="photos.js"></script><script src="data.js"></script><script src="render.js"></script>
+<script>ESTORA.home();</script>
+</body>
+</html>
