@@ -1,9 +1,10 @@
 // Minimal static server for the exported site (out/), mimicking GitHub Pages:
-// /path/ → /path/index.html, unknown paths → 404.html with status 404, optional base path.
+// /path/ → /path/index.html, unknown paths → 404.html with status 404, gzip for text, optional base path.
 // Usage: node scripts/serve.mjs [port]   (BASE_PATH=/estora-website to test the Pages layout)
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 
 const ROOT = path.resolve(import.meta.dirname, "../out");
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4173);
@@ -26,7 +27,8 @@ async function file(p) {
 createServer(async (req, res) => {
   let url = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (BASE) {
-    if (!url.startsWith(BASE)) return void res.writeHead(302, { location: `${BASE}/` }).end();
+    // Like a project Pages site: nothing of ours exists outside the base path.
+    if (!url.startsWith(BASE)) return void res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
     url = url.slice(BASE.length) || "/";
   }
   const target = path.join(ROOT, path.normalize(url));
@@ -34,6 +36,14 @@ createServer(async (req, res) => {
   const found = await file(target);
   const status = found ? 200 : 404;
   const served = found ?? path.join(ROOT, "404.html");
-  res.writeHead(status, { "content-type": TYPES[path.extname(served)] ?? "application/octet-stream", "cache-control": "no-cache" });
-  res.end(await readFile(served));
+  const type = TYPES[path.extname(served)] ?? "application/octet-stream";
+  let body = await readFile(served);
+  const headers = { "content-type": type, "cache-control": "max-age=600" };
+  // GitHub Pages gzips text responses; do the same so Lighthouse numbers are comparable.
+  if (/text|javascript|json|xml|svg/.test(type) && /gzip/.test(req.headers["accept-encoding"] ?? "")) {
+    body = gzipSync(body);
+    headers["content-encoding"] = "gzip";
+  }
+  res.writeHead(status, headers);
+  res.end(body);
 }).listen(PORT, () => console.log(`serving out/ at http://localhost:${PORT}${BASE}/`));

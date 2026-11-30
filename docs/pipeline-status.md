@@ -30,10 +30,10 @@ Maintained by `project-autopilot`. Resume any time with "resume autopilot".
 | 4 | Architecture (light: static site) | done | docs/architecture/system-overview.md; docs/security/threat-model.md (T1–T8); D-019 | 2026-11-30 |
 | 5 | Repo (no backend, D-002) | done (CI runs blocked by GitHub billing lock, D-021) | repo created + pushed (e165ca5), topics + homepage set, ci.yml + deploy-pages.yml (gated by PAGES_ENABLED), photo pipeline; local lint/typecheck/test/build ✅ | 2026-11-30 |
 | 6 | Build | done locally (CI can't run: billing lock, D-021) | feat/site-v1: 14 HTML routes + sitemap/robots/icons/OG images; lint ✅, typecheck ✅, Vitest 18/18 ✅, build ✅; Playwright 80/80 ✅ (desktop + mobile, incl. axe on 6 pages) at `/` and under the Pages base path `/estora-website/`; D-022–D-024 | 2026-11-30 |
-| 7 | QA + security | pending | | |
-| 8 | Deploy | pending | | |
-| 9 | Deliverables | pending | | |
-| 10 | Showcase (Behance only, D-007) | pending | | |
+| 7 | QA + security | done locally (live Lighthouse in phase 8; AC-12 blocked by D-021) | docs/qa/test-plan.md (AC-1…AC-11 ✅, 6 defects fixed); docs/production-readiness.md; Lighthouse mobile: Perf 89–96, A11y/BP/SEO 100, LCP 1.8–2.4 s, CLS 0; npm audit 0; axe 0 serious/critical | 2026-11-30 |
+| 8 | Deploy | **blocked**: GitHub Actions won't start jobs while the account is locked for billing (D-021). Needs: clear the lock, merge PR #1 with green CI, set repo variable `PAGES_ENABLED=true`, enable Pages (source: Actions) | | 2026-11-30 |
+| 9 | Deliverables | pending (needs the live URL from phase 8) | | |
+| 10 | Showcase (Behance only, D-007) | pending (captures come from the live app) | | |
 | 11 | Retrospective | pending | | |
 
 ## Blockers & decisions needed

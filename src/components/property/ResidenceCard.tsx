@@ -11,16 +11,18 @@ interface Props {
   /** Featured cards are 2-up (5:4); the portfolio grid is 3-up (4:5). */
   featured?: boolean;
   headingLevel?: "h2" | "h3";
+  /** First-viewport card: no reveal (motion-spec §3), image loads eagerly; "lcp" also raises its priority. */
+  above?: boolean | "lcp";
 }
 
-export function ResidenceCard({ property: p, delay = 0, featured = false, headingLevel = "h3" }: Props) {
+export function ResidenceCard({ property: p, delay = 0, featured = false, headingLevel = "h3", above = false }: Props) {
   const H = headingLevel;
   const price = formatPrice(p);
   return (
     <Link
       className="residence-card"
       href={`/properties/${p.slug}/`}
-      data-reveal=""
+      data-reveal={above ? undefined : ""}
       data-testid="residence-card"
       data-slug={p.slug}
       style={{ "--d": `${delay}ms` } as React.CSSProperties}
@@ -29,6 +31,8 @@ export function ResidenceCard({ property: p, delay = 0, featured = false, headin
         <Picture
           photo={coverPhoto(p.slug)}
           alt=""
+          priority={above === "lcp"}
+          eager={above === true}
           sizes={featured ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"}
         />
         {p.status && <span className="tag overline">{p.status}</span>}

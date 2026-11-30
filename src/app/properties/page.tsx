@@ -1,5 +1,7 @@
-import { properties } from "@/content/site";
-import { PropertyFilters } from "@/components/property/PropertyFilters";
+import { properties, typeLabel } from "@/content/site";
+import { PropertyFilters, type FilterItem } from "@/components/property/PropertyFilters";
+import { ResidenceCard } from "@/components/property/ResidenceCard";
+import type { TypeFilter } from "@/lib/filters";
 import { CtaBand } from "@/components/CtaBand";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,6 +13,17 @@ export const metadata = pageMetadata({
 });
 
 export default function PropertiesPage() {
+  const items: FilterItem[] = properties.map((p, i) => ({
+    slug: p.slug,
+    region: p.region,
+    type: p.type,
+    // First row is in the first viewport: no reveal, eager images, the first one is the LCP candidate.
+    card: <ResidenceCard property={p} delay={(i % 3) * 100} above={i === 0 ? "lcp" : i < 3} />,
+  }));
+  const typeChips: [TypeFilter, string][] = [
+    ["all", "All types"],
+    ...[...new Set(properties.map((p) => p.type))].map((t): [TypeFilter, string] => [t, typeLabel[t]]),
+  ];
   return (
     <main id="main">
       <section className="container page-top" style={{ paddingTop: 96, paddingBottom: 48 }}>
@@ -29,7 +42,7 @@ export default function PropertiesPage() {
         <h2 className="sr-only" id="list-title">
           Property list
         </h2>
-        <PropertyFilters properties={properties} />
+        <PropertyFilters items={items} typeChips={typeChips} />
       </section>
       <CtaBand
         overline="Off-market"

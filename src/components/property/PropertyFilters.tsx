@@ -1,9 +1,7 @@
 "use client";
-import { useEffect, useMemo, useRef } from "react";
-import type { Property } from "@/content/types";
-import { typeLabel } from "@/content/site";
+import { useEffect, useRef, type ReactNode } from "react";
+import type { PropertyType, Region } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
-import { ResidenceCard } from "@/components/property/ResidenceCard";
 import { applyFilters, hasUnknownFilter, parseFilters, serializeFilters, type Filters, type RegionFilter, type TypeFilter } from "@/lib/filters";
 import { revealIn } from "@/lib/reveal";
 import { setSearch, useSearch } from "@/lib/use-search";
@@ -14,19 +12,22 @@ const REGION_CHIPS: [RegionFilter, string][] = [
   ["us", "United States"],
 ];
 
+export interface FilterItem {
+  slug: string;
+  region: Region;
+  type: PropertyType;
+  /** Server-rendered <ResidenceCard>, so the content and photo manifest never ship to the browser. */
+  card: ReactNode;
+}
+
 /** Filter chips + grid. The static HTML shows all 8 homes; the URL (?region=&type=) is applied after hydration. */
-export function PropertyFilters({ properties }: { properties: Property[] }) {
+export function PropertyFilters({ items, typeChips }: { items: FilterItem[]; typeChips: [TypeFilter, string][] }) {
   const search = useSearch();
   const filters = parseFilters(search);
   const stale = hasUnknownFilter(search);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const typeChips = useMemo<[TypeFilter, string][]>(
-    () => [["all", "All types"], ...[...new Set(properties.map((p) => p.type))].map((t) => [t, typeLabel[t]] as [TypeFilter, string])],
-    [properties],
-  );
-
-  const list = stale ? [] : applyFilters(properties, filters);
+  const list = stale ? [] : applyFilters(items, filters);
 
   useEffect(() => {
     if (gridRef.current) revealIn(gridRef.current);
@@ -65,7 +66,7 @@ export function PropertyFilters({ properties }: { properties: Property[] }) {
       </div>
       <div className="card-grid" ref={gridRef}>
         {list.length > 0 ? (
-          list.map((p, i) => <ResidenceCard key={p.slug} property={p} delay={(i % 3) * 100} />)
+          list.map((it) => <div key={it.slug} style={{ display: "contents" }}>{it.card}</div>)
         ) : (
           <div className="empty-state" style={{ gridColumn: "1 / -1" }} data-testid="empty-state">
             <Icon name="home" size={32} />

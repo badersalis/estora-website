@@ -8,6 +8,7 @@ export const photos = {
       "base": "/photos/hero/01-dusk-villa-pools",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -24,6 +25,7 @@ export const photos = {
       "base": "/photos/hero/02-white-villa-palms-dusk",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -42,6 +44,7 @@ export const photos = {
       "base": "/photos/villa-serena/01-cover-pool-dusk",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -58,6 +61,7 @@ export const photos = {
       "base": "/photos/villa-serena/02-living-room",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -74,6 +78,7 @@ export const photos = {
       "base": "/photos/villa-serena/03-kitchen",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -90,6 +95,7 @@ export const photos = {
       "base": "/photos/villa-serena/04-pool-terrace",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -106,6 +112,7 @@ export const photos = {
       "base": "/photos/villa-serena/05-pool-portrait",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -122,6 +129,7 @@ export const photos = {
       "base": "/photos/villa-serena/06-exterior",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -140,6 +148,7 @@ export const photos = {
       "base": "/photos/villa-lucerna/01-cover-balcony-doors",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -156,6 +165,7 @@ export const photos = {
       "base": "/photos/villa-lucerna/02-rose-garden-lake",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -172,6 +182,7 @@ export const photos = {
       "base": "/photos/villa-lucerna/03-salon-window",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -188,6 +199,7 @@ export const photos = {
       "base": "/photos/villa-lucerna/04-enfilade",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -204,6 +216,7 @@ export const photos = {
       "base": "/photos/villa-lucerna/05-lakeside-wall",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -220,6 +233,7 @@ export const photos = {
       "base": "/photos/villa-lucerna/06-balustrade-statues",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -238,6 +252,7 @@ export const photos = {
       "base": "/photos/les-pins-blancs/01-cover-reflecting-pool",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -254,6 +269,7 @@ export const photos = {
       "base": "/photos/les-pins-blancs/02-pool-loungers",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -270,6 +286,7 @@ export const photos = {
       "base": "/photos/les-pins-blancs/03-poolside-sofa",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -286,6 +303,7 @@ export const photos = {
       "base": "/photos/les-pins-blancs/04-stone-garden",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -302,6 +320,7 @@ export const photos = {
       "base": "/photos/les-pins-blancs/05-sea-sunset",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -320,6 +339,7 @@ export const photos = {
       "base": "/photos/casa-duna/01-cover-cedar-house",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -336,6 +356,7 @@ export const photos = {
       "base": "/photos/casa-duna/02-living-room",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2304
@@ -352,6 +373,7 @@ export const photos = {
       "base": "/photos/casa-duna/03-dining-room",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -368,6 +390,7 @@ export const photos = {
       "base": "/photos/casa-duna/04-bedroom-pines",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -384,6 +407,7 @@ export const photos = {
       "base": "/photos/casa-duna/05-garden-room-pool",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -402,6 +426,7 @@ export const photos = {
       "base": "/photos/the-point-house/01-cover-dusk",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -418,6 +443,7 @@ export const photos = {
       "base": "/photos/the-point-house/02-living-fireplace",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -434,6 +460,7 @@ export const photos = {
       "base": "/photos/the-point-house/03-kitchen-dining",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -450,6 +477,7 @@ export const photos = {
       "base": "/photos/the-point-house/04-reading-lounge",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -466,6 +494,7 @@ export const photos = {
       "base": "/photos/the-point-house/05-living-pool-view",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -482,6 +511,7 @@ export const photos = {
       "base": "/photos/the-point-house/06-living-dining",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -500,6 +530,7 @@ export const photos = {
       "base": "/photos/dune-road-estate/01-cover-pool-terrace",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -516,6 +547,7 @@ export const photos = {
       "base": "/photos/dune-road-estate/02-ocean-dining-deck",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -532,6 +564,7 @@ export const photos = {
       "base": "/photos/dune-road-estate/03-living-room",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -548,6 +581,7 @@ export const photos = {
       "base": "/photos/dune-road-estate/04-kitchen-dining",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -564,6 +598,7 @@ export const photos = {
       "base": "/photos/dune-road-estate/05-covered-deck",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -582,6 +617,7 @@ export const photos = {
       "base": "/photos/red-mountain-lodge/01-cover-snow-house",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -598,6 +634,7 @@ export const photos = {
       "base": "/photos/red-mountain-lodge/02-living-room",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -614,6 +651,7 @@ export const photos = {
       "base": "/photos/red-mountain-lodge/03-dining-room",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -630,6 +668,7 @@ export const photos = {
       "base": "/photos/red-mountain-lodge/04-kitchen",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -646,6 +685,7 @@ export const photos = {
       "base": "/photos/red-mountain-lodge/05-bedroom-view",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -664,6 +704,7 @@ export const photos = {
       "base": "/photos/bal-harbour-sky-residence/01-cover-pool-ocean",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -680,6 +721,7 @@ export const photos = {
       "base": "/photos/bal-harbour-sky-residence/02-dining-ocean",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -696,6 +738,7 @@ export const photos = {
       "base": "/photos/bal-harbour-sky-residence/03-living-double-height",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -712,6 +755,7 @@ export const photos = {
       "base": "/photos/bal-harbour-sky-residence/04-bedroom-ocean",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -728,6 +772,7 @@ export const photos = {
       "base": "/photos/bal-harbour-sky-residence/05-doorway-view",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -746,6 +791,7 @@ export const photos = {
       "base": "/photos/markets/01-marbella",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -762,6 +808,7 @@ export const photos = {
       "base": "/photos/markets/02-lake-como",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -778,6 +825,7 @@ export const photos = {
       "base": "/photos/markets/03-cote-dazur",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -794,6 +842,7 @@ export const photos = {
       "base": "/photos/markets/04-comporta",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -810,6 +859,7 @@ export const photos = {
       "base": "/photos/markets/05-malibu",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -826,6 +876,7 @@ export const photos = {
       "base": "/photos/markets/06-the-hamptons",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -842,6 +893,7 @@ export const photos = {
       "base": "/photos/markets/07-aspen",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -858,6 +910,7 @@ export const photos = {
       "base": "/photos/markets/08-miami",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -876,6 +929,7 @@ export const photos = {
       "base": "/photos/about/01-architectural-detail",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -892,6 +946,7 @@ export const photos = {
       "base": "/photos/about/02-study-lounge",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400
@@ -910,6 +965,7 @@ export const photos = {
       "base": "/photos/cta/01-evening-terrace",
       "widths": [
         640,
+        828,
         1080,
         1600,
         2400

@@ -29,3 +29,6 @@ test-results/
 !/docs/design/inspiration/README.md
 next-env.d.ts
 *.tsbuildinfo
+
+# Local Lighthouse runs (numbers summarised in docs/qa/test-plan.md); live-URL reports are committed in phase 8
+/docs/qa/lighthouse/local/
