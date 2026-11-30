@@ -23,6 +23,7 @@ test-results/
 
 # Generated image variants (built from assets/photos by scripts/build-photos.mjs)
 /public/photos/
+/public/og/
 # Internal inspiration references: never public (CLAUDE.md)
 /docs/design/inspiration/*
 !/docs/design/inspiration/README.md
